@@ -1,4 +1,4 @@
-![Exile Mind — Windows / macOS / Steam Deck](docs/banner.svg)
+![Exile Mind — Path of Exile 2 Companion — Windows / macOS / Steam Deck](docs/banner.png)
 
 <details name="exile-language">
 <summary><strong>English</strong></summary>
