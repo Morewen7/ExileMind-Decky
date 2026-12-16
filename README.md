@@ -1,6 +1,10 @@
 ![Exile Mind — Steam Deck / Decky Loader](docs/banner.svg)
 
+**Русский** · [English](README.en.md)
+
 # Exile Mind для Steam Deck
+
+Авторы проекта — [Morewen7](https://github.com/Morewen7) и [Narkskor](https://t.me/narkskor69).
 
 Компактный HUD для игроков **Path of Exile 2**. Засекайте время забега, считайте пройденные карты или следуйте маршруту по одному шагу. Управление остаётся в меню Decky.
 
@@ -34,6 +38,10 @@
 Скачайте файл `ExileMind-Decky-<версия>.zip` из [последнего релиза](https://github.com/Morewen7/ExileMind-Decky/releases/latest). Архивы Source code предназначены для сборки. В настройках Decky включите **General → Developer mode**, затем выберите **Developer → Install Plugin from ZIP File**. Распаковывать файл не нужно.
 
 </details>
+
+## Выбор языка
+
+В меню Exile Mind нажмите **Язык · English**. Для возврата выберите **Language · Русский**. Выбор сохраняется на устройстве. Текст маршрута остаётся на языке автора.
 
 ## Первый забег
 

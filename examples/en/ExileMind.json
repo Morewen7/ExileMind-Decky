@@ -1,0 +1,15 @@
+{
+  "format": "exile-mind/1",
+  "title": "Ten-map farming test",
+  "author": "Exile Mind",
+  "category": "Farming",
+  "goal": "Measure net profit per hour over ten maps.",
+  "steps": [
+    "Prepare 10 maps of the same tier",
+    "Record map and supply costs",
+    "Clear a stash tab and start the timer",
+    "Run 10 maps and count each in Decky",
+    "Pause and price all loot in one currency",
+    "Divide net profit by hours played"
+  ]
+}

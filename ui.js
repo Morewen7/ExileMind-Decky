@@ -27,28 +27,30 @@ function Panel() {
       { key: a },
       h(DFL.ButtonItem, { layout: "below", onClick: () => run(a) }, label),
     );
-  if (!s) return h("div", null, error || "Загрузка…");
+  if (!s) return h("div", null, error || "Exile Mind…");
+  const t = (ru, en) => s.lang === "en" ? en : ru;
   return h(
     DFL.PanelSection,
     { title: "Exile Mind · __VERSION__" },
-    btn(s.visible ? "Скрыть HUD" : "Показать HUD", "hud"),
+    btn(t("Язык · English", "Language · Русский"), "language"),
+    btn(s.visible ? t("Скрыть HUD", "Hide HUD") : t("Показать HUD", "Show HUD"), "hud"),
     h(
       "div",
       { style: { padding: "8px 0", fontSize: 14, overflowWrap: "anywhere" } },
-      error || s.error || "Карт " + s.Maps + " · Боссов " + s.Boss,
+      error || s.error || t("Карт ", "Maps ") + s.Maps + t(" · Боссов ", " · Bosses ") + s.Boss,
     ),
     h("div", { style: { fontSize: 14, overflowWrap: "anywhere" } }, s.diag),
-    btn("Проверить состояние", "status"),
+    btn(t("Проверить состояние", "Check status"), "status"),
     h(
       "div",
       { style: { fontSize: 13, opacity: 0.8 } },
       "Sideloader · Morewen7/ExileMind-Decky",
     ),
     btn(
-      "Попробовать дисплей " + (s.display === ":1" ? ":0" : ":1"),
+      t("Попробовать дисплей ", "Try display ") + (s.display === ":1" ? ":0" : ":1"),
       "alternate",
     ),
-    btn("Загрузить ExileMind.json", "import"),
+    btn(t("Загрузить ExileMind.json", "Load ExileMind.json"), "import"),
     s.route &&
       h(
         "div",
@@ -62,34 +64,34 @@ function Panel() {
               s.route.steps.length +
               " · " +
               s.route.steps[s.index]
-          : "Маршрут завершён",
+          : t("Маршрут завершён", "Route complete"),
       ),
-    s.route && s.index < s.route.steps.length && btn("Шаг выполнен", "next"),
-    s.route && s.index > 0 && btn("Назад на шаг", "prev"),
-    s.route && btn("Убрать маршрут", "drop"),
+    s.route && s.index < s.route.steps.length && btn(t("Шаг выполнен", "Complete step"), "next"),
+    s.route && s.index > 0 && btn(t("Назад на шаг", "Previous step"), "prev"),
+    s.route && btn(t("Убрать маршрут", "Remove route"), "drop"),
     btn(
-      s.Start ? "Пауза" : s.Elapsed ? "Продолжить" : "Запустить таймер",
+      s.Start ? t("Пауза", "Pause") : s.Elapsed ? t("Продолжить", "Resume") : t("Запустить таймер", "Start timer"),
       "timer",
     ),
-    btn("Карта +1", "Maps+"),
-    btn("Босс +1", "Boss+"),
-    btn("Карта −1", "Maps-"),
-    btn("Босс −1", "Boss-"),
+    btn(t("Карта +1", "Map +1"), "Maps+"),
+    btn(t("Босс +1", "Boss +1"), "Boss+"),
+    btn(t("Карта −1", "Map −1"), "Maps-"),
+    btn(t("Босс −1", "Boss −1"), "Boss-"),
     check
-      ? btn("Подтвердить сброс", "reset")
+      ? btn(t("Подтвердить сброс", "Confirm reset"), "reset")
       : h(
           DFL.PanelSectionRow,
           null,
           h(
             DFL.ButtonItem,
             { layout: "below", onClick: () => ask(true) },
-            "Сбросить таймер и счётчики",
+            t("Сбросить таймер и счётчики", "Reset timer and counters"),
           ),
         ),
     h(
       "div",
       { style: { fontSize: 14 } },
-      "Скрытие HUD не останавливает таймер. Перед сном поставь его на паузу.",
+      t("Скрытие HUD не останавливает таймер. Перед сном поставь его на паузу.", "Hiding the HUD keeps the timer running. Pause before putting the Deck to sleep."),
     ),
   );
 }

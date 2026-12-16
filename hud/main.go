@@ -26,6 +26,7 @@ import (
 const W = 320
 
 type State struct {
+	Lang           string `json:"lang"`
 	Route          *struct{ Steps []string }
 	Index          int
 	Start, Elapsed int64
@@ -53,6 +54,12 @@ func height() int {
 	return 302
 }
 func col(c int) color.RGBA { return color.RGBA{byte(c >> 16), byte(c >> 8), byte(c), 255} }
+func label(ru, en string) string {
+	if s.Lang == "en" {
+		return en
+	}
+	return ru
+}
 func render() *image.RGBA {
 	im := image.NewRGBA(image.Rect(0, 0, W, height()))
 	rect := func(a, b, w, h, c int) {
@@ -74,7 +81,7 @@ func render() *image.RGBA {
 	if s.Route != nil && len(s.Route.Steps) > 0 {
 		steps := s.Route.Steps
 		if s.Index >= len(steps) {
-			txt(14, 22, 16, gold, "Маршрут завершён")
+			txt(14, 22, 16, gold, label("Маршрут завершён", "Route complete"))
 			return im
 		}
 		txt(10, 21, 14, gold, fmt.Sprintf("%d/%d", s.Index+1, len(steps)))
@@ -100,11 +107,11 @@ func render() *image.RGBA {
 			rect(12, 13, 7, 7, 0xaad8b0)
 		}
 		txt(28, 22, 16, gold, clock)
-		txt(110, 22, 15, paper, fmt.Sprintf("Карт %d", s.Maps))
-		txt(184, 22, 15, paper, fmt.Sprintf("Боссов %d", s.Boss))
-		rate := "—/ч"
+		txt(110, 22, 15, paper, fmt.Sprintf(label("Карт %d", "Maps %d"), s.Maps))
+		txt(184, 22, 15, paper, fmt.Sprintf(label("Боссов %d", "Bosses %d"), s.Boss))
+		rate := label("—/ч", "—/h")
 		if v > 0 && s.Maps > 0 {
-			rate = fmt.Sprintf("%.0f/ч", float64(s.Maps)*3600/float64(v))
+			rate = fmt.Sprintf(label("%.0f/ч", "%.0f/h"), float64(s.Maps)*3600/float64(v))
 		}
 		txt(263, 22, 15, gold, rate)
 		return im

@@ -33,12 +33,32 @@ class Plugin:
         self.base = Path(decky.DECKY_PLUGIN_SETTINGS_DIR)
         self.base.mkdir(exist_ok=True, parents=True)
         self.file = self.base / "session.json"
-        self.s = dict(Start=0, Elapsed=0, Maps=0, Boss=0)
+        self.s = dict(lang="ru", Start=0, Elapsed=0, Maps=0, Boss=0)
         if self.file.exists():
             self.s.update(json.loads(self.file.read_text()))
         self.error = ""
         self.diag = "HUD выключен"
         self.display = ":0"
+
+    def _local(self, message):
+        if self.s["lang"] == "en":
+            for ru, en in (
+                ("HUD выключен", "HUD off"),
+                ("код ", "exit code "),
+                ("нет ответа", "no response"),
+                ("В ZIP не найден bin/hud", "Missing bin/hud in ZIP"),
+                ("Дисплей ", "Display "),
+                (
+                    " не подтвердил открытие окна за 3 с",
+                    " did not confirm a window within 3 s",
+                ),
+                ("нет меток Gamescope", "no Gamescope markers"),
+                ("окно открыто", "window mapped"),
+                ("других HUD", "other HUDs"),
+                ("окно не показано", "window not mapped"),
+            ):
+                message = message.replace(ru, en)
+        return message
 
     def _alive(self):
         return self.proc is not None and self.proc.poll() is None
@@ -123,7 +143,10 @@ class Plugin:
         async with self.lock:
             s = self.s
             now = int(time.time())
-            if action == "import":
+            if action == "language":
+                s["lang"] = "en" if s["lang"] == "ru" else "ru"
+                self.error = ""
+            elif action == "import":
                 try:
                     path = Path.home() / "Downloads" / "ExileMind.json"
                     with path.open("rb") as f:
@@ -135,7 +158,13 @@ class Plugin:
                     return dict(
                         s,
                         visible=self._alive(),
-                        error="Проверь ~/Downloads/ExileMind.json и формат стратегии",
+                        error=(
+                            "Check ~/Downloads/ExileMind.json and the route format"
+                            if s["lang"] == "en"
+                            else "Проверь ~/Downloads/ExileMind.json и формат стратегии"
+                        ),
+                        diag=self._local(self.diag),
+                        display=self.display,
                     )
                 if route != s.get("route"):
                     s.update(route=route, index=0)
@@ -187,7 +216,7 @@ class Plugin:
             return dict(
                 s,
                 visible=self._alive(),
-                error=self.error,
-                diag=self.diag,
+                error=self._local(self.error),
+                diag=self._local(self.diag),
                 display=self.display,
             )
