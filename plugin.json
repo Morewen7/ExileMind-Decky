@@ -1,0 +1,11 @@
+{
+  "name": "Exile Mind",
+  "author": "Exile Mind",
+  "flags": [],
+  "api_version": 1,
+  "publish": {
+    "tags": ["utility"],
+    "description": "Manual session HUD for Gamescope",
+    "image": ""
+  }
+}
