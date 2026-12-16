@@ -3,6 +3,7 @@ package main
 import (
 	"bufio"
 	"encoding/json"
+	"exilemind/internal/session"
 	"fmt"
 	"github.com/jezek/xgb"
 	"github.com/jezek/xgb/shape"
@@ -25,14 +26,7 @@ import (
 
 const W = 320
 
-type State struct {
-	Lang           string `json:"lang"`
-	Route          *struct{ Steps []string }
-	Index          int
-	Start, Elapsed int64
-	Maps, Boss     int
-	Rows           []map[string]any `json:"rows"`
-}
+type State = session.State
 
 var s State
 
@@ -40,13 +34,6 @@ var mini, right bool
 var faces = map[int]font.Face{}
 var tf, _ = opentype.Parse(goregular.TTF)
 
-func elapsed() int64 {
-	v := s.Elapsed
-	if s.Start != 0 {
-		v += max(int64(0), time.Now().Unix()-s.Start)
-	}
-	return v
-}
 func height() int {
 	if mini {
 		return 32
@@ -97,7 +84,7 @@ func render() *image.RGBA {
 		txt(58, 21, 15, paper, string(r))
 		return im
 	}
-	v := elapsed()
+	v := s.Seconds(time.Now().Unix())
 	clock := fmt.Sprintf("%02d:%02d:%02d", v/3600, v/60%60, v%60)
 	if mini {
 		if s.Start == 0 {

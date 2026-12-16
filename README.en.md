@@ -1,15 +1,25 @@
-![Exile Mind — Steam Deck / Decky Loader](docs/banner.svg)
+![Exile Mind — Windows / macOS / Steam Deck](docs/banner.svg)
 
 [Русский](README.md) · **English**
 
-# Exile Mind for Steam Deck
+# Exile Mind
 
 By [Morewen7](https://github.com/Morewen7) and [Narkskor](https://t.me/narkskor69).
 
-A compact HUD for **Path of Exile 2**. Time a farming session, count maps and bosses, or follow a route one step at a time. Controls live in Decky’s Quick Access menu.
+A companion for **Path of Exile 2** on Windows, macOS and Steam Deck. Follow a route one step at a time and track farming sessions without leaving the game.
+
+| Platform | Status |
+| --- | --- |
+| Windows | Planned · No installer yet |
+| macOS | Planned · No app bundle yet |
+| Steam Deck · SteamOS | In development · Experimental Decky plugin |
+
+## Steam Deck preview
+
+The current build puts a timer, map and boss counters, and route instructions in a compact HUD. Controls live in Decky’s Quick Access menu.
 
 [![Release](https://img.shields.io/github/v/release/Morewen7/ExileMind-Decky?label=Decky&color=22655e&style=flat-square)](https://github.com/Morewen7/ExileMind-Decky/releases/latest)
-[**Download**](https://github.com/Morewen7/ExileMind-Decky/releases/latest) · [Example route](examples/en/ExileMind.json) · [Report an issue](https://github.com/Morewen7/ExileMind-Decky/issues/new)
+[**Download for Steam Deck**](https://github.com/Morewen7/ExileMind-Decky/releases/latest) · [Example route](examples/en/ExileMind.json) · [Report an issue](https://github.com/Morewen7/ExileMind-Decky/issues/new)
 
 > **Experimental Gaming Mode support.** The plugin loads in Decky. In-game visibility is still being tested. The previews below use sample data rendered by the HUD.
 
@@ -75,10 +85,11 @@ Choose **Check status**. “Window mapped” confirms X11 created the window. Ga
 
 If the problem persists, [open an issue](https://github.com/Morewen7/ExileMind-Decky/issues/new) with SteamOS, Decky and plugin versions, the diagnostic message and whether the HUD remains visible after closing Quick Access. Redact personal details from screenshots.
 
-## Build from source
+## Build the Steam Deck plugin
 
 | File | Purpose |
 | --- | --- |
+| [internal/session](internal/session) | Shared session state and timer |
 | [ui.js](ui.js) | Decky menu |
 | [main.py](main.py) | Process control, route import and local state |
 | [hud/main.go](hud/main.go) | Drawing and XWayland integration |
@@ -91,7 +102,7 @@ git clone https://github.com/Morewen7/ExileMind-Decky.git
 cd ExileMind-Decky
 npm ci
 npm test
-npm run package
+npm run package:decky
 ```
 
 Find the ZIP in `build/`. Tests cover session controls, language persistence, process handling and drawing. Gamescope requires separate testing on a device.

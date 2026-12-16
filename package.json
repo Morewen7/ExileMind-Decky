@@ -11,8 +11,9 @@
   "private": true,
   "scripts": {
     "build": "rollup -c",
-    "test": "python3 tests/testplugin.py && python3 tests/checkhud.py && go test ./hud",
-    "package": "python3 package.py"
+    "test": "python3 tests/testplugin.py && python3 tests/checkhud.py && go test ./internal/... ./hud",
+    "package": "npm run package:decky",
+    "package:decky": "python3 package.py"
   },
   "devDependencies": {
     "@decky/api": "1.2.0",

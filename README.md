@@ -1,16 +1,26 @@
-![Exile Mind — Steam Deck / Decky Loader](docs/banner.svg)
+![Exile Mind — Windows / macOS / Steam Deck](docs/banner.svg)
 
 <details name="exile-language">
 <summary><strong>English</strong></summary>
 
-# Exile Mind for Steam Deck
+# Exile Mind
 
 By [Morewen7](https://github.com/Morewen7) and [Narkskor](https://t.me/narkskor69).
 
-A compact HUD for **Path of Exile 2**. Time a farming session, count maps and bosses, or follow a route one step at a time. Controls live in Decky’s Quick Access menu.
+A companion for **Path of Exile 2** on Windows, macOS and Steam Deck. Follow a route one step at a time and track farming sessions without leaving the game.
+
+| Platform | Status |
+| --- | --- |
+| Windows | Planned · No installer yet |
+| macOS | Planned · No app bundle yet |
+| Steam Deck · SteamOS | In development · Experimental Decky plugin |
+
+## Steam Deck preview
+
+The current build puts a timer, map and boss counters, and route instructions in a compact HUD. Controls live in Decky’s Quick Access menu.
 
 [![Release](https://img.shields.io/github/v/release/Morewen7/ExileMind-Decky?label=Decky&color=22655e&style=flat-square)](https://github.com/Morewen7/ExileMind-Decky/releases/latest)
-[**Download**](https://github.com/Morewen7/ExileMind-Decky/releases/latest) · [Example route](examples/en/ExileMind.json) · [Report an issue](https://github.com/Morewen7/ExileMind-Decky/issues/new)
+[**Download for Steam Deck**](https://github.com/Morewen7/ExileMind-Decky/releases/latest) · [Example route](examples/en/ExileMind.json) · [Report an issue](https://github.com/Morewen7/ExileMind-Decky/issues/new)
 
 > **Experimental Gaming Mode support.** The plugin loads in Decky. In-game visibility is still being tested. The previews below use sample data rendered by the HUD.
 
@@ -76,10 +86,11 @@ Choose **Check status**. “Window mapped” confirms X11 created the window. Ga
 
 If the problem persists, [open an issue](https://github.com/Morewen7/ExileMind-Decky/issues/new) with SteamOS, Decky and plugin versions, the diagnostic message and whether the HUD remains visible after closing Quick Access. Redact personal details from screenshots.
 
-## Build from source
+## Build the Steam Deck plugin
 
 | File | Purpose |
 | --- | --- |
+| [internal/session](internal/session) | Shared session state and timer |
 | [ui.js](ui.js) | Decky menu |
 | [main.py](main.py) | Process control, route import and local state |
 | [hud/main.go](hud/main.go) | Drawing and XWayland integration |
@@ -92,7 +103,7 @@ git clone https://github.com/Morewen7/ExileMind-Decky.git
 cd ExileMind-Decky
 npm ci
 npm test
-npm run package
+npm run package:decky
 ```
 
 Find the ZIP in `build/`. Tests cover session controls, language persistence, process handling and drawing. Gamescope requires separate testing on a device.
@@ -108,14 +119,24 @@ Independent community project. Exile Mind is unaffiliated with Grinding Gear Gam
 <details name="exile-language" open>
 <summary><strong>Русский</strong></summary>
 
-# Exile Mind для Steam Deck
+# Exile Mind
 
 Авторы проекта — [Morewen7](https://github.com/Morewen7) и [Narkskor](https://t.me/narkskor69).
 
-Компактный HUD для игроков **Path of Exile 2**. Засекайте время забега, считайте пройденные карты или следуйте маршруту по одному шагу. Управление остаётся в меню Decky.
+Помощник для игроков **Path of Exile 2** на Windows, macOS и Steam Deck. Цель проекта — показывать шаги стратегии и статистику забега прямо во время игры.
+
+| Платформа | Готовность |
+| --- | --- |
+| Windows | В планах · Установщика пока нет |
+| macOS | В планах · Приложения пока нет |
+| Steam Deck · SteamOS | В разработке · Тестовый плагин Decky |
+
+## Тестовая версия для Steam Deck
+
+В компактной строке можно посмотреть время забега, число карт и боссов или текущий шаг маршрута. Управление находится в меню Decky.
 
 [![Релиз](https://img.shields.io/github/v/release/Morewen7/ExileMind-Decky?label=Decky&color=22655e&style=flat-square)](https://github.com/Morewen7/ExileMind-Decky/releases/latest)
-[**Установить плагин**](https://github.com/Morewen7/ExileMind-Decky/releases/latest)　·　[Пример маршрута](examples/ExileMind.json)　·　[Сообщить о проблеме](https://github.com/Morewen7/ExileMind-Decky/issues/new)
+[**Скачать для Steam Deck**](https://github.com/Morewen7/ExileMind-Decky/releases/latest)　·　[Пример маршрута](examples/ExileMind.json)　·　[Сообщить о проблеме](https://github.com/Morewen7/ExileMind-Decky/issues/new)
 
 > **Тестовая версия для Gaming Mode.** На Steam Deck плагин загружается в Decky. Отображение строки поверх игры ещё проверяется. Превью ниже отрисованы модулем HUD с тестовыми данными.
 
@@ -185,10 +206,11 @@ Independent community project. Exile Mind is unaffiliated with Grinding Gear Gam
 
 Если это не помогло, [откройте задачу](https://github.com/Morewen7/ExileMind-Decky/issues/new). Укажите версии SteamOS, Decky и плагина, текст диагностики и видна ли строка после закрытия меню. Скройте личные данные на снимках.
 
-## Разработка
+## Сборка плагина для Steam Deck
 
 | Файл | Назначение |
 | --- | --- |
+| [internal/session](internal/session) | Общая модель сессии и таймер |
 | [ui.js](ui.js) | Меню быстрого доступа Decky |
 | [main.py](main.py) | Управление процессом HUD, импорт и локальное сохранение |
 | [hud/main.go](hud/main.go) | Отрисовка строки и взаимодействие с XWayland |
@@ -201,7 +223,7 @@ git clone https://github.com/Morewen7/ExileMind-Decky.git
 cd ExileMind-Decky
 npm ci
 npm test
-npm run package
+npm run package:decky
 ```
 
 Архив появится в `build/`. Проверки охватывают таймер, счётчики, обработку запуска дочернего процесса и отрисовку. Работа Gamescope проверяется отдельно на устройстве.
